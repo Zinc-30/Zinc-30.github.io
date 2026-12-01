@@ -48,7 +48,8 @@ Common edits:
 - **Photo** — overwrite `assets/img/portrait.jpg` with a 3:4 image; no code change.
   The page shows it at 185 px wide (150 px on mobile). The `<img>` has a `?v=4`
   cache-busting query; bump the number after replacing the file if your browser
-  keeps showing the old one.
+  keeps showing the old one. The CSS and JS links use `?v=5` for the same reason;
+  bump them after editing those files.
 - **Intro** — the role line, bio, and research interests are in the first
   `.intro-main` block. There is no separate About section; the intro is the about.
 - **Metrics** — the line at the top of the publications section
