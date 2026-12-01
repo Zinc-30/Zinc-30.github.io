@@ -79,12 +79,11 @@ visible `.email-text` and the `data-email` attribute on `.email-copy`.
 
 The page shows no public counter. Visitor statistics are collected privately
 with **Umami Cloud** (free tier, cookieless): a `<script>` tag at the end of
-`index.html` sends pageviews to `analytics.us.umami.is`, with
+`index.html` sends pageviews to `cloud.umami.is`, with
 `data-domains="zinc-30.github.io"` so local previews are not counted. Sign in
 at <https://cloud.umami.is> to see visitors, referrers, and countries — the
 dashboard is visible only to the site owner. Delete the script tag to disable
-tracking. If the tag is absent, the Umami website ID has not been configured
-yet.
+tracking.
 
 ## Publishing to GitHub Pages
 
