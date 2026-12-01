@@ -65,12 +65,11 @@ Common edits:
 ## Email
 
 The address is deliberately not a `mailto:` link. It is displayed as
-`hxinaa [at] cse [dot] ust [dot] hk` and clicking it copies
-`hxinaa@cse.ust.hk` to the clipboard (Clipboard API with an `execCommand`
-fallback). The `[at]`/`[dot]` form reduces casual scraping, but the real address
-is still present in the `data-email` attribute, so it is not a guarantee. To
-change it, edit both the visible `.email-text` and the `data-email` attribute on
-`.email-copy`.
+`hxinaa [at] cse [dot] ust [dot] hk` and clicking it copies the address to the
+clipboard (Clipboard API with an `execCommand` fallback). The `[at]`/`[dot]`
+form reduces casual scraping, but the real address is still present in the
+`data-email` attribute, so it is not a guarantee. To change it, edit both the
+visible `.email-text` and the `data-email` attribute on `.email-copy`.
 
 ## Visitor count
 
@@ -115,7 +114,7 @@ Alternative: a separate project repository would publish at
 
 - Toggle EN / 中文 on every section; reload and confirm the choice persists.
 - Check nav anchors and the Scholar / GitHub links.
-- Click the obfuscated email; confirm it copies `hxinaa@cse.ust.hk`.
+- Click the obfuscated email; confirm it copies the address.
 - Resize to 1440, 1024, 768, 390, and 320 px; no page-level horizontal scroll.
 - Print preview: top bar, links, footer, and icons hidden; email line kept.
 - No console errors; `assets/img/portrait.jpg` loads.
