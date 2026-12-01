@@ -36,8 +36,8 @@
 > **Revision 7 (2026-12-01, post-publication review):** Sanitized the public
 > docs, corrected the WeChat project to a Gaokao application assistant, softened
 > the KDD Cup wording to “basis of”, darkened secondary text to pass AA contrast,
-> fixed landmark/ARIA/tap-target issues, stripped photo metadata, and added a
-> Busuanzi visitor counter. The Tencent work email was removed from the new
+> fixed landmark/ARIA/tap-target issues, stripped photo metadata, and added an
+> Abacus visitor counter. The Tencent work email was removed from the new
 > commit history; the old blog archive refs were kept.
 
 ## 1. Goal

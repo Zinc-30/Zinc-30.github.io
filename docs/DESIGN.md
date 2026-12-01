@@ -88,13 +88,13 @@ address as its text so the accessible name stays stable.
 
 ## Visitor count
 
-The footer includes a small Busuanzi (不蒜子) counter for `site_uv` (unique
-visitors). It is the only third-party request on the page: the script is loaded
-from `busuanzi.ibruce.info` on the deployed host and skipped on `localhost`
-(where the service reports a shared counter). Remove the loader in `main.js` and
-the `#busuanzi_container_site_uv` block to disable it. For a private dashboard
-instead of a public counter, use GoatCounter or Umami (both need a one-time
-account).
+The footer includes an Abacus (`abacus.jasoncameron.dev`) counter. The first visit
+from a browser increments a namespace counter; later visits read the current
+value (`localStorage` key `hx-visited`). It is the only third-party request on the
+page, and it is skipped on `localhost`. The count is a rough public hit counter,
+not tamper-proof. Remove the fetch block in `main.js` and the `#visitor-count`
+element to disable it. For a private dashboard instead of a public counter, use
+GoatCounter or Umami (both need a one-time account).
 
 ## Motion
 

@@ -132,22 +132,53 @@
   }
 
   /* ------------------------------------------------------------------
-     Visitor count. Busuanzi counts per host; localhost reports a shared
-     counter, so only load it on the deployed site.
+     Visitor count: Abacus JSON counter.
+     The first visit from a browser increments; later visits read the
+     current value. Skipped on localhost so previews do not count.
      ------------------------------------------------------------------ */
 
-  var visitor = document.getElementById('busuanzi_container_site_uv');
+  var visitor = document.getElementById('visitor-count');
+  var visitorValue = document.getElementById('visitor-value');
   var host = window.location.hostname;
 
-  if (visitor) {
+  if (visitor && visitorValue) {
     if (host === 'localhost' || host === '127.0.0.1' || host === '') {
       visitor.style.display = 'none';
-    } else {
-      var counterScript = document.createElement('script');
-      counterScript.async = true;
-      counterScript.src =
-        'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
-      document.body.appendChild(counterScript);
+    } else if (window.fetch) {
+      var VISITED_KEY = 'hx-visited';
+      var visited = false;
+      try {
+        visited = Boolean(localStorage.getItem(VISITED_KEY));
+      } catch (e) {
+        visited = false;
+      }
+
+      var action = visited ? 'get' : 'hit';
+
+      fetch(
+        'https://abacus.jasoncameron.dev/' +
+          action +
+          '/zinc-30-github-io/home',
+        { cache: 'no-store' }
+      )
+        .then(function (response) {
+          return response.json();
+        })
+        .then(function (data) {
+          if (data && typeof data.value === 'number') {
+            visitorValue.textContent = String(data.value);
+            if (!visited) {
+              try {
+                localStorage.setItem(VISITED_KEY, '1');
+              } catch (e) {
+                /* ignore */
+              }
+            }
+          }
+        })
+        .catch(function () {
+          /* leave the dash if the counter is unavailable */
+        });
     }
   }
 })();

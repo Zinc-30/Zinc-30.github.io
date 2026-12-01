@@ -48,7 +48,7 @@ Common edits:
 - **Photo** — overwrite `assets/img/portrait.jpg` with a 3:4 image; no code change.
   The page shows it at 185 px wide (150 px on mobile). The `<img>` has a `?v=4`
   cache-busting query; bump the number after replacing the file if your browser
-  keeps showing the old one. The CSS and JS links use `?v=5` for the same reason;
+  keeps showing the old one. The CSS and JS links use `?v=6` for the same reason;
   bump them after editing those files.
 - **Intro** — the role line, bio, and research interests are in the first
   `.intro-main` block. There is no separate About section; the intro is the about.
@@ -74,12 +74,14 @@ change it, edit both the visible `.email-text` and the `data-email` attribute on
 
 ## Visitor count
 
-The footer includes a Busuanzi (不蒜子) `site_uv` counter. It is the only
-third-party request on the page; the script is loaded from
-`busuanzi.ibruce.info` on the deployed host and is skipped on `localhost` (where
-Busuanzi reports a shared counter). Remove the script loader in `main.js` and the
-`#busuanzi_container_site_uv` block to disable it. For a private dashboard
-instead of a public counter, use GoatCounter or Umami (account required).
+The footer includes an Abacus (`abacus.jasoncameron.dev`) visitor counter. The
+first visit from a browser increments a namespace counter; later visits read the
+current value (stored in `localStorage` as `hx-visited`). It is the only
+third-party request on the page, and it is skipped on `localhost` so local
+previews do not count. The count is a rough, public hit counter, not tamper-proof.
+Remove the fetch block in `main.js` and the `#visitor-count` element to disable
+it. For a private dashboard instead of a public counter, use GoatCounter or
+Umami (account required).
 
 ## Publishing to GitHub Pages
 
