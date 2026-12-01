@@ -109,8 +109,9 @@ The old 2012–2017 Jekyll blog that previously occupied this repository is no
 longer on GitHub (the `blog-archive` branch and `blog-2017` tag were deleted
 from the remote). It is preserved locally only:
 
-- branch `blog-archive` and tag `blog-2017` in the local repository
+- tag `blog-2017` in the local repository (last commit of the old blog)
 - full clone: `../_archive/Zinc-30.github.io-2017`
+- pre-rewrite mirror: `../_archive/personal_website-pre-rewrite.git`
 - bundle backup: `../_archive/zinc30-site-full-2026-12-01.bundle`
 
 No DNS or custom domain is configured. If **Settings → Pages → Enforce HTTPS**
