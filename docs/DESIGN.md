@@ -1,7 +1,9 @@
 # Design notes
 
 **Live:** https://zinc-30.github.io/ — published from
-`Zinc-30/Zinc-30.github.io` (user site, `master` root).
+`Zinc-30/Zinc-30.github.io` via a GitHub Actions workflow that deploys only
+`index.html`, `.nojekyll`, and `assets/` (docs and the README stay in the
+repository but are not served on the website).
 
 ## Direction
 
@@ -81,20 +83,20 @@ They are the only decoration; no icon is used in body text.
 The address is displayed as `hxinaa [at] cse [dot] ust [dot] hk` rather than a
 `mailto:` link, following the convention on the reference sites. This reduces
 casual scraping, but it is not a guarantee: the real address is still present in
-the `data-email` attribute (and in the public docs). Clicking the text copies the
+the `data-email` attribute (and in `docs/CONTENT.md`, which is not published).
+Clicking the text copies the
 address via the Clipboard API, with an `execCommand` fallback. A separate
 `role="status"` element announces “Copied / 已复制”; the button itself keeps the
 address as its text so the accessible name stays stable.
 
-## Visitor count
+## Visitor analytics
 
-The footer includes an Abacus (`abacus.jasoncameron.dev`) counter. The first visit
-from a browser increments a namespace counter; later visits read the current
-value (`localStorage` key `hx-visited`). It is the only third-party request on the
-page, and it is skipped on `localhost`. The count is a rough public hit counter,
-not tamper-proof. Remove the fetch block in `main.js` and the `#visitor-count`
-element to disable it. For a private dashboard instead of a public counter, use
-GoatCounter or Umami (both need a one-time account).
+The page displays no counter. Pageviews are collected by Umami Cloud — a
+private, cookieless dashboard — through one `<script>` tag at the end of
+`index.html` (`data-website-id`, plus `data-domains="zinc-30.github.io"` so
+localhost previews are not tracked). Visitors, referrers, and countries are
+visible only to the site owner at cloud.umami.is. Deleting the tag disables
+analytics.
 
 ## Motion
 

@@ -16,15 +16,19 @@ Run that from this directory, then open <http://localhost:8000>. Opening
 ## Structure
 
 ```
-index.html                  # page markup, English + Chinese side by side
-assets/css/style.css        # ~740 lines: layout, type, icons, responsive, print
-assets/js/main.js           # ~90 lines: language toggle + email copy
-assets/img/portrait.jpg     # profile photo (674×900, 3:4)
-docs/CONTENT.md             # content and data record
-docs/DESIGN.md              # design rationale and tokens
-docs/superpowers/specs/     # design spec (see Revision 2)
-.nojekyll                   # serve files as-is on GitHub Pages
+index.html                    # page markup, English + Chinese side by side  [published]
+assets/css/style.css          # layout, type, icons, responsive, print       [published]
+assets/js/main.js             # language toggle + email copy                 [published]
+assets/img/portrait.jpg       # profile photo (674×900, 3:4)                 [published]
+.nojekyll                     # serve files as-is on GitHub Pages            [published]
+.github/workflows/deploy.yml  # Pages deploy workflow (see below)
+docs/                         # content record, design notes, spec           [repo only, not served]
+README.md                     # this file                                    [repo only, not served]
 ```
+
+Only `index.html`, `assets/`, and `.nojekyll` are published; the deploy
+workflow copies exactly those files, so `docs/` and this README stay in the
+repository but are never served on the website.
 
 No CSS or JS framework is used. The reference academic sites are hand-written
 static pages too; a classless framework or component kit would not add much for a
@@ -71,29 +75,25 @@ form reduces casual scraping, but the real address is still present in the
 `data-email` attribute, so it is not a guarantee. To change it, edit both the
 visible `.email-text` and the `data-email` attribute on `.email-copy`.
 
-## Visitor count
+## Visitor analytics
 
-The footer includes an Abacus (`abacus.jasoncameron.dev`) visitor counter. The
-first visit from a browser increments a namespace counter; later visits read the
-current value (stored in `localStorage` as `hx-visited`). It is the only
-third-party request on the page, and it is skipped on `localhost` so local
-previews do not count. The count is a rough, public hit counter, not tamper-proof.
-Remove the fetch block in `main.js` and the `#visitor-count` element to disable
-it. For a private dashboard instead of a public counter, use GoatCounter or
-Umami (account required).
+The page shows no public counter. Visitor statistics are collected privately
+with **Umami Cloud** (free tier, cookieless): a `<script>` tag at the end of
+`index.html` sends pageviews to `analytics.us.umami.is`, with
+`data-domains="zinc-30.github.io"` so local previews are not counted. Sign in
+at <https://cloud.umami.is> to see visitors, referrers, and countries — the
+dashboard is visible only to the site owner. Delete the script tag to disable
+tracking. If the tag is absent, the Umami website ID has not been configured
+yet.
 
 ## Publishing to GitHub Pages
 
 The site is published from the user-site repository
 **`Zinc-30/Zinc-30.github.io`** at **https://zinc-30.github.io/**.
-The Pages source is the `master` branch root; `.nojekyll` keeps it static.
 
-The old 2012–2017 Jekyll blog that previously occupied this repository is
-preserved in:
-
-- branch: `blog-archive` on GitHub
-- tag: `blog-2017`
-- a local clone is kept outside the repository (not published)
+GitHub Pages builds with **GitHub Actions** (`.github/workflows/deploy.yml`):
+on every push to `master`, the workflow deploys only `index.html`, `.nojekyll`,
+and `assets/`, so `docs/` and this README are never served on the website.
 
 Publish changes:
 
@@ -103,9 +103,18 @@ git commit -m "..."
 git push origin master
 ```
 
-GitHub Pages rebuilds from `master` automatically. No DNS or custom domain is
-configured. If the certificate is not ready yet, enable **Settings → Pages →
-Enforce HTTPS** once it is issued.
+The Actions run takes under a minute; watch it in the repository's Actions tab.
+
+The old 2012–2017 Jekyll blog that previously occupied this repository is no
+longer on GitHub (the `blog-archive` branch and `blog-2017` tag were deleted
+from the remote). It is preserved locally only:
+
+- branch `blog-archive` and tag `blog-2017` in the local repository
+- full clone: `../_archive/Zinc-30.github.io-2017`
+- bundle backup: `../_archive/zinc30-site-full-2026-12-01.bundle`
+
+No DNS or custom domain is configured. If **Settings → Pages → Enforce HTTPS**
+is still unavailable, enable it once the certificate is issued.
 
 Alternative: a separate project repository would publish at
 `https://zinc-30.github.io/<repo>/` without touching the user site.
@@ -118,3 +127,5 @@ Alternative: a separate project repository would publish at
 - Resize to 1440, 1024, 768, 390, and 320 px; no page-level horizontal scroll.
 - Print preview: top bar, links, footer, and icons hidden; email line kept.
 - No console errors; `assets/img/portrait.jpg` loads.
+- On the live site, `/README.md` and `/docs/…` return 404 (only the page and
+  its assets are published).

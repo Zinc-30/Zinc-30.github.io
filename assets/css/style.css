@@ -579,16 +579,7 @@ button {
 }
 
 .footer-inner {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.visitors {
-  color: var(--faint);
-  font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 
 /* --------------------------------------------------------------------------

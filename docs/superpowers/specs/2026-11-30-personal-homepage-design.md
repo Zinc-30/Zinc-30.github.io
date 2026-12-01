@@ -40,6 +40,14 @@
 > Abacus visitor counter. The Tencent work email was removed from the new
 > commit history; the old blog archive refs were kept.
 
+> **Revision 8 (2026-12-01):** Publishing switched from branch-root legacy
+> builds to a GitHub Actions workflow that deploys only `index.html`,
+> `.nojekyll`, and `assets/`, so `docs/` and `README.md` are no longer served
+> on the website. The `blog-archive` branch and `blog-2017` tag were removed
+> from GitHub (local branch/tag, clone, and bundle kept). The public Abacus
+> counter was removed; visitor statistics move to private Umami Cloud
+> analytics, wired in once the website ID is registered.
+
 ## 1. Goal
 
 Build a bilingual (EN/ZH), academic-style personal homepage that presents Hao Xin's
