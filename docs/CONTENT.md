@@ -1,6 +1,6 @@
 # Content and data record
 
-The rendered copy lives in `index.html` (English and Chinese adjacent). This file
+The rendered copy lives in `site/index.html` (English and Chinese adjacent). This file
 records where the facts come from and the decisions behind the numbers, so updates
 stay consistent.
 

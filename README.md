@@ -7,28 +7,28 @@ for GitHub Pages, in the style of `ysunbp.github.io` / `ysymyth.github.io`.
 ## Local preview
 
 ```bash
-python3 -m http.server 8000
+cd site && python3 -m http.server 8000
 ```
 
-Run that from this directory, then open <http://localhost:8000>. Opening
-`index.html` directly also works.
+Run that from the repository root, then open <http://localhost:8000>. Opening
+`site/index.html` directly also works.
 
 ## Structure
 
 ```
-index.html                    # page markup, English + Chinese side by side  [published]
-assets/css/style.css          # layout, type, icons, responsive, print       [published]
-assets/js/main.js             # language toggle + email copy                 [published]
-assets/img/portrait.jpg       # profile photo (674×900, 3:4)                 [published]
-.nojekyll                     # serve files as-is on GitHub Pages            [published]
+site/index.html               # page markup, English + Chinese side by side  [published]
+site/assets/css/style.css     # layout, type, icons, responsive, print       [published]
+site/assets/js/main.js        # language toggle + email copy                 [published]
+site/assets/img/portrait.jpg  # profile photo (674×900, 3:4)                 [published]
+site/.nojekyll                # serve files as-is on GitHub Pages            [published]
 .github/workflows/deploy.yml  # Pages deploy workflow (see below)
 docs/                         # content record, design notes, spec           [repo only, not served]
 README.md                     # this file                                    [repo only, not served]
 ```
 
-Only `index.html`, `assets/`, and `.nojekyll` are published; the deploy
-workflow copies exactly those files, so `docs/` and this README stay in the
-repository but are never served on the website.
+Everything published lives under `site/`; the deploy workflow copies exactly
+that directory, so `docs/` and this README stay in the repository but are never
+served on the website.
 
 No CSS or JS framework is used. The reference academic sites are hand-written
 static pages too; a classless framework or component kit would not add much for a
@@ -49,7 +49,7 @@ under `hx-lang-v2`.
 
 Common edits:
 
-- **Photo** — overwrite `assets/img/portrait.jpg` with a 3:4 image; no code change.
+- **Photo** — overwrite `site/assets/img/portrait.jpg` with a 3:4 image; no code change.
   The page shows it at 185 px wide (150 px on mobile). The `<img>` has a `?v=4`
   cache-busting query; bump the number after replacing the file if your browser
   keeps showing the old one. The CSS and JS links use `?v=6` for the same reason;
@@ -79,7 +79,7 @@ visible `.email-text` and the `data-email` attribute on `.email-copy`.
 
 The page shows no public counter. Visitor statistics are collected privately
 with **Umami Cloud** (free tier, cookieless): a `<script>` tag at the end of
-`index.html` sends pageviews to `cloud.umami.is`, with
+`site/index.html` sends pageviews to `cloud.umami.is`, with
 `data-domains="zinc-30.github.io"` so local previews are not counted. Sign in
 at <https://cloud.umami.is> to see visitors, referrers, and countries — the
 dashboard is visible only to the site owner. Delete the script tag to disable
@@ -91,8 +91,9 @@ The site is published from the user-site repository
 **`Zinc-30/Zinc-30.github.io`** at **https://zinc-30.github.io/**.
 
 GitHub Pages builds with **GitHub Actions** (`.github/workflows/deploy.yml`):
-on every push to `master`, the workflow deploys only `index.html`, `.nojekyll`,
-and `assets/`, so `docs/` and this README are never served on the website.
+on every push to `master`, the workflow deploys only `site/index.html`,
+`site/.nojekyll`, and `site/assets/`, so `docs/` and this README are never served
+on the website.
 
 Publish changes:
 
@@ -109,9 +110,9 @@ longer on GitHub (the `blog-archive` branch and `blog-2017` tag were deleted
 from the remote). It is preserved locally only:
 
 - tag `blog-2017` in the local repository (last commit of the old blog)
-- full clone: `../_archive/Zinc-30.github.io-2017`
-- pre-rewrite mirror: `../_archive/personal_website-pre-rewrite.git`
-- bundle backup: `../_archive/zinc30-site-full-2026-12-01.bundle`
+- full clone: `../../_archive/Zinc-30.github.io-2017`
+- pre-rewrite mirror: `../../_archive/personal_website-pre-rewrite.git`
+- bundle backup: `../../_archive/zinc30-site-full-2026-12-01.bundle`
 
 No DNS or custom domain is configured. If **Settings → Pages → Enforce HTTPS**
 is still unavailable, enable it once the certificate is issued.
@@ -126,6 +127,6 @@ Alternative: a separate project repository would publish at
 - Click the obfuscated email; confirm it copies the address.
 - Resize to 1440, 1024, 768, 390, and 320 px; no page-level horizontal scroll.
 - Print preview: top bar, links, footer, and icons hidden; email line kept.
-- No console errors; `assets/img/portrait.jpg` loads.
+- No console errors; `site/assets/img/portrait.jpg` loads.
 - On the live site, `/README.md` and `/docs/…` return 404 (only the page and
   its assets are published).

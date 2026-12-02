@@ -29,8 +29,8 @@ jobs:
           set -eu
           rm -rf _site
           mkdir _site
-          cp index.html .nojekyll _site/
-          cp -R assets _site/
+          cp site/index.html site/.nojekyll _site/
+          cp -R site/assets _site/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

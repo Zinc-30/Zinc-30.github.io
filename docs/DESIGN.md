@@ -2,8 +2,8 @@
 
 **Live:** https://zinc-30.github.io/ — published from
 `Zinc-30/Zinc-30.github.io` via a GitHub Actions workflow that deploys only
-`index.html`, `.nojekyll`, and `assets/` (docs and the README stay in the
-repository but are not served on the website).
+`site/index.html`, `site/.nojekyll`, and `site/assets/` (docs and the README stay
+in the repository but are not served on the website).
 
 ## Direction
 
@@ -93,7 +93,7 @@ address as its text so the accessible name stays stable.
 
 The page displays no counter. Pageviews are collected by Umami Cloud — a
 private, cookieless dashboard — through one `<script>` tag at the end of
-`index.html` (`data-website-id`, plus `data-domains="zinc-30.github.io"` so
+`site/index.html` (`data-website-id`, plus `data-domains="zinc-30.github.io"` so
 localhost previews are not tracked). Visitors, referrers, and countries are
 visible only to the site owner at cloud.umami.is. Deleting the tag disables
 analytics.
