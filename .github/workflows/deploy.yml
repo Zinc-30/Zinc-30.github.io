@@ -29,7 +29,7 @@ jobs:
           set -eu
           rm -rf _site
           mkdir _site
-          cp index.html .nojekyll robots.txt sitemap.xml _site/
+          cp index.html .nojekyll robots.txt sitemap.xml googleba3d8ffc0efc7fe7.html _site/
           cp -R assets _site/
 
       - name: Upload Pages artifact
