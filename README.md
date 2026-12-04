@@ -21,14 +21,18 @@ site/assets/css/style.css     # layout, type, icons, responsive, print       [pu
 site/assets/js/main.js        # language toggle + email copy                 [published]
 site/assets/img/portrait.jpg  # profile photo (674×900, 3:4)                 [published]
 site/.nojekyll                # serve files as-is on GitHub Pages            [published]
+site/robots.txt               # allow crawlers, point to the sitemap         [published]
+site/sitemap.xml              # single-URL sitemap for search engines        [published]
+site/googleba3d8ffc0efc7fe7.html  # Google Search Console site verification   [published]
 .github/workflows/deploy.yml  # Pages deploy workflow (see below)
 docs/                         # content record, design notes, spec           [repo only, not served]
 README.md                     # this file                                    [repo only, not served]
 ```
 
-Everything published lives under `site/`; the deploy workflow copies exactly
-that directory, so `docs/` and this README stay in the repository but are never
-served on the website.
+Everything published lives under `site/` — the page, assets, `.nojekyll`,
+`robots.txt`, `sitemap.xml`, and the Google verification file. The deploy
+workflow copies exactly those files, so `docs/` and this README stay in the
+repository but are never served on the website.
 
 No CSS or JS framework is used. The reference academic sites are hand-written
 static pages too; a classless framework or component kit would not add much for a
@@ -85,15 +89,28 @@ at <https://cloud.umami.is> to see visitors, referrers, and countries — the
 dashboard is visible only to the site owner. Delete the script tag to disable
 tracking.
 
+## Search engine indexing
+
+The page carries a schema.org `Person` block in `site/index.html` with name variants
+(`辛浩`, `Xin Hao`, `Haoxin`, `Xinhao`) and `sameAs` links to Scholar, GitHub,
+ResearchGate, and alphaXiv. Keep those URLs current if a profile changes.
+
+`robots.txt` allows all crawlers and points to `sitemap.xml`. The Google
+Search Console property is verified with the `googleba3d8ffc0efc7fe7.html`
+file at the site root — keep it published, or the property loses verification.
+After deploying, submit `https://zinc-30.github.io/sitemap.xml` in Search
+Console and use **URL Inspection → Request indexing**. Bing Webmaster Tools can
+import the same site from Search Console.
+
 ## Publishing to GitHub Pages
 
 The site is published from the user-site repository
 **`Zinc-30/Zinc-30.github.io`** at **https://zinc-30.github.io/**.
 
 GitHub Pages builds with **GitHub Actions** (`.github/workflows/deploy.yml`):
-on every push to `master`, the workflow deploys only `site/index.html`,
-`site/.nojekyll`, and `site/assets/`, so `docs/` and this README are never served
-on the website.
+on every push to `master`, the workflow deploys only the files under `site/`
+(the page, `assets/`, `.nojekyll`, `robots.txt`, `sitemap.xml`, and the Google
+verification file), so `docs/` and this README are never served on the website.
 
 Publish changes:
 
