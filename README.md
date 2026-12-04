@@ -60,10 +60,11 @@ Common edits:
   bump them after editing those files.
 - **Intro** — the role line, bio, and research interests are in the first
   `.intro-main` block. There is no separate About section; the intro is the about.
-- **Metrics** — the line at the top of the publications section
-  (“Google Scholar: 785 citations, h-index 9”).
-- **Publications** — add or remove `<li>` entries in `.pubs`. Venue, CCF rank,
-  citations, first-author and best-paper marks are plain inline text.
+- **Metrics** — the line at the top of the publications section (“2 patents”).
+- **Publications** — add or remove `<li>` entries in `.pubs`. Venue and the
+  first-author/best-paper marks are plain inline text. Citation counts and CCF
+  ranks are intentionally omitted: counts cannot be updated automatically, and
+  the venue name already identifies the paper.
 - **News** — add `<li>` entries with a `<time class="date">`.
 - **Projects** — add `<li>` blocks to `.projects-list`; each has a `.period`,
   a `.project-name`, and a `.project-desc`.
@@ -73,7 +74,7 @@ Common edits:
 ## Email
 
 The address is deliberately not a `mailto:` link. It is displayed as
-`hxinaa [at] cse [dot] ust [dot] hk` and clicking it copies the address to the
+`hxinaa [at] connect [dot] ust [dot] hk` and clicking it copies the address to the
 clipboard (Clipboard API with an `execCommand` fallback). The `[at]`/`[dot]`
 form reduces casual scraping, but the real address is still present in the
 `data-email` attribute, so it is not a guarantee. To change it, edit both the

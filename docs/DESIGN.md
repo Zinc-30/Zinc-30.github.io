@@ -2,8 +2,9 @@
 
 **Live:** https://zinc-30.github.io/ — published from
 `Zinc-30/Zinc-30.github.io` via a GitHub Actions workflow that deploys only
-`site/index.html`, `site/.nojekyll`, and `site/assets/` (docs and the README stay
-in the repository but are not served on the website).
+`site/index.html`, `site/.nojekyll`, `site/robots.txt`, `site/sitemap.xml`, the
+Google verification file, and `site/assets/` (docs and the README stay in the
+repository but are not served on the website).
 
 ## Direction
 
@@ -65,9 +66,11 @@ Type:
 - Sections: one column, 26 px serif heading with a 18 px line icon and a hairline
   underneath. Body copy is capped at 780 px and lists at 820 px.
 - News: date column + one-line text.
-- Publications: title, authors, then venue · CCF · citations on a metadata line.
-- Projects: a single-column list with the date above the title, then one short
-  description line.
+- Publications: title, authors, then venue and any first-author/best-paper mark
+  on a metadata line. Citation counts and CCF ranks are deliberately omitted;
+  the reference pages (e.g. eric-xw) also leave them out.
+- Selected Projects: a single-column list with the date above the title, then
+  one short description line.
 - Experience and awards: bold label left, date right, optional description below.
 - Footer: one 13 px line.
 
@@ -80,7 +83,7 @@ They are the only decoration; no icon is used in body text.
 
 ## Email
 
-The address is displayed as `hxinaa [at] cse [dot] ust [dot] hk` rather than a
+The address is displayed as `hxinaa [at] connect [dot] ust [dot] hk` rather than a
 `mailto:` link, following the convention on the reference sites. This reduces
 casual scraping, but it is not a guarantee: the real address is still present in
 the `data-email` attribute (and in `docs/CONTENT.md`, which is not published).
@@ -110,7 +113,7 @@ states. `prefers-reduced-motion` disables smooth scrolling.
   `localStorage` and applied before first paint.
 - Dates use `<time datetime>`; the email copy result uses a `role="status"`.
 - Contrast: ink and muted text exceed WCAG AA; `--faint` is `#5F6878` so dates and
-  citation metadata also pass 4.5:1.
+  publication metadata also pass 4.5:1.
 
 ## Print
 

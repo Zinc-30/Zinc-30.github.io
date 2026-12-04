@@ -9,32 +9,33 @@ stay consistent.
 | Field | Value |
 |---|---|
 | Name | Hao Xin / 辛浩 |
-| Email | hxinaa [at] cse [dot] ust [dot] hk |
+| Email | hxinaa [at] connect [dot] ust [dot] hk |
 | Google Scholar | https://scholar.google.com/citations?hl=en&user=R2ShoB8AAAAJ |
 | GitHub | https://github.com/Zinc-30 |
+| LinkedIn | https://www.linkedin.com/in/haoxin21/ |
 | Current role | AI Agent & Search Researcher, Tencent WeChat Search (WXG), since 2024.11 |
 | PhD | HKUST, Computer Science and Engineering, 2016.09–2024.10, advisor Prof. Lei Chen |
 | BSc | Zhejiang University, Chu Kochen Honors College, 2012.09–2016.06, GPA 3.92/4 |
 
 Homepage notes: the biography lives in the intro (there is no separate About
-section); the email is shown as `hxinaa [at] cse [dot] ust [dot] hk` and copies
+section); the email is shown as `hxinaa [at] connect [dot] ust [dot] hk` and copies
 the real address on click; Program Committee and reviewer service are merged into
 one “Academic Service” entry.
 
-## Metrics (Google Scholar, November 2026)
+## Metrics
 
 | Metric | Value |
 |---|---|
-| Citations | 785 |
-| h-index | 9 |
-| CCF-A papers | 10+ |
 | Patents | 2 |
 
 Source notes:
 
-- A private Aug 2026 snapshot says 696 citations; use the live Scholar number 785.
-- The resume says 10 CCF-A / 4 CCF-B. The 2025 additions (NeurIPS 2024 included)
-  make “10+” the safe public claim.
+- Citation counts, h-index, and CCF ranks are intentionally not displayed:
+  citations change over time and have no automatic sync, while venue names
+  already carry the relevant signal. The full-list link points to the live
+  Google Scholar profile instead.
+- The resume's 10 CCF-A / 4 CCF-B count is kept here as internal background
+  only; do not add ranks back to the page.
 - The PhD end date follows the degree-award date (2024-10-05), not the resume’s
   “2024.09”.
 
@@ -52,7 +53,7 @@ entries (first-author highlights first), not a chronological list:
 7. Utility-Aware Ridesharing — SIGMOD 2017
 8. Joint Embeddings of Chinese Words, Characters… — EMNLP 2017
 
-Citation counts are per Scholar at the time of writing. Titles link to a Google
+Citation counts and CCF ranks are intentionally omitted; titles link to a Google
 Scholar search, which stays valid if the canonical DOI changes.
 
 Patents:
@@ -62,14 +63,16 @@ Patents:
 
 ## Projects (public-safe wording)
 
-The homepage shows four entries, one short line each.
+The homepage shows five curated entries under “Selected Projects”, one short
+description each.
 
 | Project | Period | Public description |
 |---|---|---|
-| Meta CRAG | 2023.10– | Multi-domain RAG benchmark; NeurIPS 2024; basis of KDD Cup 2024 |
-| WeChat Gaokao Application Assistant | 2024.11– | Agent harness, tool use, planning, retrieval for a Gaokao college-application assistant |
-| RGC RIF product KB (R6020-19F) | 2019–2023 | Product entity linking + product taxonomy; DASFAA 2024 |
-| Quantitative investment KB | 2022–2023 | Frequent subgraph mining for graph rules; 2 ICDE + 3 DASFAA + 1 patent |
+| WeChat Xiaowei Gaokao Application Assistant | 2026.03–2026.06 | Tool-augmented agent in 微信小微: tool use, multi-step planning, retrieval over admissions data |
+| CRAG: Comprehensive RAG Benchmark (with Meta) | 2023.10–2024.03 | Comprehensive RAG benchmark: five domains, 4,409 QA pairs, mock web/KG APIs |
+| Quantitative investment KB | 2022.01–2023.09 | Frequent subgraph mining for temporal graph rules that correct outdated facts |
+| Root cause analysis with WeBank | 2021.10–2022.05 | Program-call knowledge graph from service logs; classifier localizes the failing subsystem |
+| RGC RIF product KB (R6020-19F) | 2019–2023 | Product entity linking + product taxonomy |
 
 Internal metrics (DAU, revenue, internal codenames) are intentionally omitted.
 
